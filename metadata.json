@@ -1,0 +1,8 @@
+{
+  "name": "Stock'n Sell LLC — International Business Consulting & China Sourcing",
+  "description": "International business consulting, China product sourcing, supplier verification, Chinese interpretation, manufacturing lines, and consulting packages for USA, Africa, China, and global enterprises.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

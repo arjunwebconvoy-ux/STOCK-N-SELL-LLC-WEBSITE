@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-navy-950: #061838;
+  --color-navy-900: #0a2540;
+  --color-navy-800: #0e3b8c;
+  --color-brand-red: #dc2626;
+  --color-brand-orange: #ea580c;
+  --color-brand-gold: #f59e0b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.trade-route-dash {
+  stroke-dasharray: 8 8;
+  animation: routeDash 3.6s linear infinite;
+}
+
+.world-dots-dark {
+  background-image: radial-gradient(rgba(147, 197, 253, 0.16) 1.25px, transparent 1.25px);
+  background-size: 10px 10px;
+}
+
+.world-dots-light {
+  background-image: radial-gradient(rgba(30, 64, 175, 0.12) 1.25px, transparent 1.25px);
+  background-size: 10px 10px;
+}
