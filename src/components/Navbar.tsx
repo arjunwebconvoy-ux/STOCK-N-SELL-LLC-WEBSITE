@@ -204,25 +204,14 @@ export function Navbar({
           </div>
 
           {userProfile ? (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => handleNav('client-dashboard')}
-                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0A2540] hover:text-[#EA580C] whitespace-nowrap shrink-0"
-              >
-                <UserCircle2 className="w-4 h-4" />
-                <span>{t.navDashboard}</span>
-              </button>
-              {userProfile.role === 'admin' && (
-                <button
-                  type="button"
-                  onClick={() => handleNav('admin-dashboard')}
-                  className="px-2.5 py-1 text-xs font-bold text-[#061838] bg-[#FDE68A] border border-[#F59E0B] rounded-md whitespace-nowrap shrink-0"
-                >
-                  Admin
-                </button>
-              )}
-            </div>
+            <button
+              type="button"
+              onClick={() => handleNav('client-dashboard')}
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0A2540] hover:text-[#EA580C] whitespace-nowrap shrink-0"
+            >
+              <UserCircle2 className="w-4 h-4" />
+              <span>{t.navDashboard}</span>
+            </button>
           ) : (
             <button
               type="button"
@@ -300,24 +289,13 @@ export function Navbar({
               </select>
             </div>
             {userProfile ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => handleNav('client-dashboard')}
-                  className="w-full py-2.5 px-4 text-sm font-semibold border border-slate-300 rounded-lg text-slate-900"
-                >
-                  Client Dashboard
-                </button>
-                {userProfile.role === 'admin' && (
-                  <button
-                    type="button"
-                    onClick={() => handleNav('admin-dashboard')}
-                    className="w-full py-2.5 px-4 text-sm font-semibold bg-[#FDE68A] border border-[#F59E0B] rounded-lg text-slate-900"
-                  >
-                    Admin Dashboard
-                  </button>
-                )}
-              </>
+              <button
+                type="button"
+                onClick={() => handleNav('client-dashboard')}
+                className="w-full py-2.5 px-4 text-sm font-semibold border border-slate-300 rounded-lg text-slate-900"
+              >
+                Client Dashboard
+              </button>
             ) : (
               <button
                 type="button"

@@ -17,7 +17,6 @@ export type AppPage =
   | 'book'
   | 'login'
   | 'client-dashboard'
-  | 'admin-dashboard'
   | 'legal';
 
 export type LegalPolicyType = 'privacy' | 'terms' | 'refund' | 'cancellation';

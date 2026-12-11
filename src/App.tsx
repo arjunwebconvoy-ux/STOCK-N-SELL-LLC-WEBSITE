@@ -21,7 +21,6 @@ import {
   ServiceDetailPage,
   ServicesOverviewPage,
 } from './pages/AboutAndServicesPages.tsx';
-import { AdminDashboardPage } from './pages/AdminDashboardPage.tsx';
 import { BlogDetailPage, BlogPage, ContactPage } from './pages/BlogAndContactPages.tsx';
 import {
   BookConsultationPage,
@@ -331,17 +330,6 @@ export default function App() {
                   setUserProfile(null);
                   navigate('home');
                 }}
-              />
-            )}
-
-            {page === 'admin-dashboard' && (
-              <AdminDashboardPage
-                packages={packages}
-                solutions={solutions}
-                credentials={credentials}
-                contactInfo={contactInfo}
-                socialLinks={socialLinks}
-                onDataUpdated={fetchBootstrap}
               />
             )}
 

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, Download, FileCode, Mail, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MessageCircle, Phone } from 'lucide-react';
 import {
   buildWhatsAppUrl,
   isLocalFileProtocol,
@@ -20,8 +20,6 @@ interface FooterProps {
 export function Footer({ contactInfo, socialLinks, onNavigate, onOpenLegal }: FooterProps) {
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [downloadingStatic, setDownloadingStatic] = useState(false);
-  const [downloadingHtml, setDownloadingHtml] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; msg: string } | null>(null);
 
   const handleSubscribe = async (e: FormEvent) => {
@@ -66,50 +64,6 @@ export function Footer({ contactInfo, socialLinks, onNavigate, onOpenLegal }: Fo
       setEmail('');
     } finally {
       setSubmitting(false);
-    }
-  };
-
-  const triggerBlobDownload = async (endpoint: string, filename: string, expectedType: string) => {
-    if (isLocalFileProtocol()) {
-      setFeedback({ type: 'ok', msg: 'Already viewing standalone static HTML.' });
-      return;
-    }
-    const res = await fetch(endpoint);
-    const contentType = res.headers.get('content-type') || '';
-    if (!res.ok || !contentType.includes(expectedType)) {
-      setFeedback({ type: 'ok', msg: 'Already viewing standalone static build.' });
-      return;
-    }
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleDownloadStatic = async () => {
-    setDownloadingStatic(true);
-    try {
-      await triggerBlobDownload('/api/export-static', 'stocknsell-static-site.zip', 'zip');
-    } catch {
-      setFeedback({ type: 'ok', msg: 'Already viewing standalone static build.' });
-    } finally {
-      setDownloadingStatic(false);
-    }
-  };
-
-  const handleDownloadStaticHtml = async () => {
-    setDownloadingHtml(true);
-    try {
-      await triggerBlobDownload('/api/export-static-html', 'stocknsell-static.html', 'text/html');
-    } catch {
-      setFeedback({ type: 'ok', msg: 'Already viewing standalone static HTML.' });
-    } finally {
-      setDownloadingHtml(false);
     }
   };
 
@@ -338,24 +292,6 @@ export function Footer({ contactInfo, socialLinks, onNavigate, onOpenLegal }: Fo
                 className="hover:text-white transition-colors"
               >
                 Cancellation Policy
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadStaticHtml}
-                disabled={downloadingHtml}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EA580C]/20 hover:bg-[#EA580C]/35 text-[#FBBF24] border border-[#EA580C]/40 transition-colors"
-              >
-                <FileCode className="w-3.5 h-3.5" />
-                <span>{downloadingHtml ? 'Preparing HTML...' : 'Download Static HTML'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadStatic}
-                disabled={downloadingStatic}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[#FBBF24] border border-white/15 transition-colors"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>{downloadingStatic ? 'Preparing Zip...' : 'Download Static (.zip)'}</span>
               </button>
             </div>
           </div>

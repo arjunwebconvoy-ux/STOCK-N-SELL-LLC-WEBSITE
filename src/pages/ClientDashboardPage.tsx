@@ -145,15 +145,6 @@ export function ClientDashboardPage({
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
-            {data.user.role === 'admin' && (
-              <button
-                type="button"
-                onClick={() => onNavigate('admin-dashboard')}
-                className="px-4 py-2 text-xs font-semibold bg-[#C89B3C] text-[#0B192C] rounded-lg"
-              >
-                Open Admin Console
-              </button>
-            )}
             <a
               href={bookingHref}
               target="_blank"

@@ -374,7 +374,7 @@ export function LoginPage({ onSuccess }: { onSuccess: () => void }) {
             <ShieldCheck className="w-6 h-6" />
           </div>
           <h1 className="font-display text-2xl font-bold text-slate-900">
-            Stock&apos;n Sell Client &amp; Admin Portal
+            Stock&apos;n Sell Client Portal
           </h1>
           <p className="text-sm text-slate-600">
             Sign in securely with your Google account to track consulting packages, product sourcing
